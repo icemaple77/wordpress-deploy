@@ -1,0 +1,275 @@
+/*
+Theme Name: Phoenix
+Theme URI: https://chenyun.org
+Author: Michael Chen
+Author URI: https://chenyun.org
+Description: Phoenix is a theme from blogcn 17 years ago
+Version: 0.0.1
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Tags: Private theme for phoenix blogcn
+*/
+/* 把我们所有标签的内外边距清零 */
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+p,
+blockquote,
+dl,
+dt,
+dd,
+ul,
+ol,
+li,
+pre,
+form,
+fieldset,
+legend,
+button,
+input,
+textarea,
+th,
+td {
+  margin: 0;
+  padding: 0;
+}
+em,
+i {
+  font-style: normal;
+}
+
+/* 去掉每个li前面的小圆点 */
+li {
+  list-style: none;
+}
+
+img {
+  border: 0; /* 为了照顾低版本浏览器,如果 图片的外面包含了链接 会出现边框的问题 */
+  vertical-align: middle; /* 解决图片底侧出现空白缝隙的问题 */
+}
+
+button {
+  cursor: pointer; /* 当我们鼠标经过button时,鼠标变成小手的样子 */
+}
+
+button,
+input {
+  font-family: Microsoft YaHei, Heiti SC, tahoma, arial, Hiragino Sans GB,
+    "\5B8B\4F53", sans-serif;
+}
+body {
+  /* 抗锯齿性,避免文字被放大后会产生锯齿 */
+  -webkit-font-smoothing: antialiased;
+  background-color: #fff;
+  /* 12px/1.5 表示所有字体的大小为12px,1.5倍的行高 */
+  /* "\5B8B\4F53" 代表的是宋体，用这种方式，浏览器的兼容性会比较好。 把中文字体的名称用相应的Unicode编码来代替，这样就可以有效地避免浏览器解释CSS代码时出现乱码的情况*/
+  font: 16px/1.5 Microsoft YaHei, Heiti SC, tahoma, arial, Hiragino Sans GB,
+    "\5B8B\4F53", sans-serif;
+  background-image: url(./assets/BGPIC.GIF);
+  background-color: #150818;
+  color: #cccccc;
+  font-size: 12px;
+  height: 100vh;
+}
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-size: 1.4rem;
+  line-height: 3rem;
+  color: #cccccc;
+}
+.hide,
+.none {
+  display: none;
+}
+
+/* 清除浮动用 */
+.clearfix:after {
+  visibility: hidden;
+  clear: both;
+  display: block;
+  content: ".";
+  height: 0;
+}
+
+.clearfix {
+  *zoom: 1;
+}
+
+main {
+  margin: auto;
+  padding: auto;
+  height: auto;
+  border-style: solid;
+  border-width: 1px;
+  border-color: #c763da;
+  display: inline-flex;
+}
+p {
+  margin: 0;
+  padding: 0;
+}
+.sorts {
+  text-align: left; /* 居中对齐 */
+}
+
+.sorts a {
+  display: inline-block; /* 将链接元素设置为内联块级元素 */
+  margin-right: 10px; /* 右侧间距，根据需要进行调整 */
+}
+.side {
+  border-style: solid;
+  border-width: 1px;
+  border-color: #c763da;
+  margin: 2px;
+  padding: auto;
+}
+a:link {
+  color: #cccccc;
+  text-decoration: none;
+}
+a:visited {
+  text-decoration: none;
+  color: #cccccc;
+}
+a:hover {
+  text-decoration: none;
+}
+a:active {
+  text-decoration: none;
+}
+.bar {
+  margin: 3px 3px;
+  text-align: left;
+  align-items: center;
+  background-color: #030003;
+  height: 20px;
+}
+.intro {
+  text-align: left;
+  margin: 4px;
+  width: 190px;
+  height: auto;
+}
+
+/* audio {
+  display: none;
+} */
+.photo {
+  width: 190px;
+  height: auto;
+}
+@media only screen and (min-width: 768px) {
+  .banner {
+    margin: 2px;
+    width: 150%;
+    height: auto;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .banner img {
+    width: 133%;
+    height: 20px;
+    transform: translate(-50%, -50%);
+    padding: auto;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .banner {
+    margin: 2px auto;
+    width: 100%;
+    height: auto;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .banner img {
+    width: 100%;
+
+    padding: auto;
+  }
+}
+
+.sorts {
+  background-color: #030003;
+  height: 23px;
+  margin: 3px;
+}
+.phoenix {
+  text-align: right;
+}
+.content {
+  color: #cccccc;
+}
+hr {
+  position: relative;
+
+  border: none;
+  height: 2px;
+  background: rgb(255, 255, 255);
+}
+.art {
+  text-align: left;
+  padding: 10px;
+  background-color: #150818;
+  margin-bottom: 20px;
+}
+.title {
+  color: #cccccc;
+  font-size: 24px;
+  text-align: center;
+}
+/* 评论样式设计 */
+.comment_ol {
+  background-color: #150818;
+}
+
+.comment {
+  /* 文字换行 */
+  word-wrap: break-word;
+  word-break: normal;
+  padding: 10px;
+}
+
+.gravatar {
+  float: left;
+  margin-right: 15px;
+}
+
+.gravatar img {
+  border: 3px solid #c763da;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.15);
+  display: inline-block;
+  position: relative;
+  width: 3.125rem;
+}
+
+.comment_content {
+  border-bottom: 1px solid #c763da;
+}
+
+.comment_text {
+  font-size: 1.2rem;
+  line-height: 2rem;
+}
+
+.comment_time {
+  color: #cccccc;
+}
+audio {
+  width: 200px;
+  height: auto;
+}
