@@ -33,6 +33,7 @@ h2 a {
 
 body {
     background-image: url('./assets/images/BackGround.png');
+    background-image: image-set(url('./assets/images/BackGround.webp') type('image/webp'), url('./assets/images/BackGround.png') type('image/png'));
     background-repeat: repeat;
     background-size: auto;
     background-color: transparent;
@@ -80,6 +81,7 @@ body {
     width: 400px;
     height: 400px;
     background-image: url(./assets/images/ink-splash.png);
+    background-image: image-set(url('./assets/images/ink-splash.webp') type('image/webp'), url('./assets/images/ink-splash.png') type('image/png'));
     background-repeat: no-repeat;
     background-size: 100% 100%;
 
@@ -95,6 +97,7 @@ body {
     height: 100px;
     border-radius: 50%;
     background-image: url(./assets/images/bfc.png), radial-gradient(circle, rgba(0, 0, 0, 0.95) 100%, rgba(0, 0, 0, 1) 100%);
+    background-image: image-set(url('./assets/images/bfc.webp') type('image/webp'), url('./assets/images/bfc.png') type('image/png')), radial-gradient(circle, rgba(0, 0, 0, 0.95) 100%, rgba(0, 0, 0, 1) 100%);
     box-shadow: 0 0 50px 0 rgba(0, 0, 0, 0.7),
         0 0 50px 0 rgba(0, 0, 0, 0.7),
         0 0 30px 0 rgba(0, 0, 0, 0.8),
@@ -177,6 +180,7 @@ body {
 main {
     margin-top: 7px;
     background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(./assets/images/articlebg.jpg);
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), image-set(url('./assets/images/articlebg.webp') type('image/webp'), url('./assets/images/articlebg.jpg') type('image/jpeg'));
     background-repeat: repeat;
     background-size: auto;
     background-color: transparent;
@@ -195,10 +199,6 @@ article {
     margin-top: 2%;
     padding: 20px;
     z-index: 11;
-    text-decoration: none;
-}
-
-h2 a {
     text-decoration: none;
 }
 
@@ -384,6 +384,50 @@ footer .content2 {
         display: none;
     }
 
+    .pagination-buttons {
+        flex-wrap: wrap;
+        width: auto;
+        justify-content: center;
+    }
+
+    .pagination-buttons a,
+    .page-number {
+        margin: 5px;
+    }
+
+    .sorts {
+        flex-wrap: wrap;
+        margin: 20px 10px;
+    }
+
+    .sorts a {
+        margin: 10px 6px;
+    }
+
+    footer {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .comment-list li.comment {
+        display: block;
+        width: 100%;
+        margin-bottom: 16px;
+    }
+
+    .comment-avatar {
+        float: none;
+        margin: 0 0 10px 0;
+    }
+
+    .comment-body {
+        overflow: visible;
+    }
+
+    .comment-form-wrapper {
+        padding: 16px;
+    }
+
 }
 
 /* === Login / 后台入口 === */
@@ -393,6 +437,7 @@ footer .content2 {
     right: 10px;
     z-index: 100;
 }
+
 .login-link a {
     color: var(--green);
     text-decoration: none;
@@ -401,6 +446,7 @@ footer .content2 {
     opacity: 0.7;
     transition: opacity 0.3s;
 }
+
 .login-link a:hover {
     opacity: 1;
     text-decoration: underline;
@@ -416,11 +462,13 @@ footer .content2 {
     border-top: 1px solid rgba(210, 210, 210, 0.3);
     border-bottom: 1px solid rgba(210, 210, 210, 0.3);
 }
+
 .post-navigation a {
     color: var(--content);
     text-decoration: none;
     transition: color 0.3s;
 }
+
 .post-navigation a:hover {
     color: var(--green);
 }
@@ -432,6 +480,7 @@ footer .content2 {
     color: var(--content);
     font-family: 'Noto Serif SC', cursive;
 }
+
 .comments-title {
     color: var(--green);
     font-family: 'ZCOOL QingKe HuangYou', cursive;
@@ -440,11 +489,13 @@ footer .content2 {
     border-bottom: 1px solid rgba(210, 210, 210, 0.3);
     padding-bottom: 10px;
 }
+
 .comment-list {
     list-style: none;
     padding: 0;
     margin: 0;
 }
+
 .comment-list li.comment {
     margin-bottom: 20px;
     padding: 15px;
@@ -452,56 +503,70 @@ footer .content2 {
     border-left: 2px solid var(--green);
     border-radius: 0 4px 4px 0;
 }
+
 .comment-list .children {
     list-style: none;
     margin-left: 40px;
     padding-left: 0;
 }
+
 .comment-avatar {
     float: left;
     margin-right: 15px;
 }
+
 .comment-avatar img {
     border-radius: 50%;
     border: 1px solid var(--green);
 }
+
 .comment-body {
     overflow: hidden;
 }
+
 .comment-author {
     font-weight: bold;
     color: var(--green);
     font-family: 'ZCOOL QingKe HuangYou', cursive;
     font-size: 1.1em;
 }
+
 .comment-author a {
     color: var(--green);
     text-decoration: none;
 }
+
 .comment-author a:hover {
     text-decoration: underline;
 }
+
 .comment-text {
     margin: 8px 0;
     line-height: 1.6;
 }
+
 .comment-text p {
     margin: 5px 0;
 }
+
 .comment-meta {
     font-size: 0.85em;
     color: #888;
 }
+
 .comment-meta time {
     margin-right: 15px;
 }
+
 .comment-meta a {
     color: var(--green);
     text-decoration: none;
 }
+
 .comment-meta a:hover {
     text-decoration: underline;
 }
+
 .comment-awaiting-moderation {
     color: #ffa500;
     font-style: italic;
@@ -514,22 +579,26 @@ footer .content2 {
     background-color: rgba(0, 0, 0, 0.5);
     border-radius: 4px;
 }
+
 #respond h3 {
     color: var(--green);
     font-family: 'ZCOOL QingKe HuangYou', cursive;
     font-size: 1.3em;
     margin-bottom: 15px;
 }
+
 #cancel-comment-reply-link {
     color: var(--green);
     font-size: 0.8em;
     margin-left: 10px;
 }
+
 .comment-form label {
     display: block;
     margin-bottom: 4px;
     font-size: 0.9em;
 }
+
 .comment-form input[type="text"],
 .comment-form input[type="email"],
 .comment-form input[type="url"],
@@ -545,6 +614,7 @@ footer .content2 {
     font-size: 0.95em;
     transition: border-color 0.3s;
 }
+
 .comment-form input[type="text"]:focus,
 .comment-form input[type="email"]:focus,
 .comment-form input[type="url"]:focus,
@@ -552,9 +622,11 @@ footer .content2 {
     border-color: var(--green);
     outline: none;
 }
+
 .comment-form textarea {
     max-width: 100%;
 }
+
 .comment-submit,
 input[type="submit"] {
     background-color: var(--green);
@@ -568,23 +640,28 @@ input[type="submit"] {
     font-size: 1em;
     transition: background-color 0.3s;
 }
+
 .comment-submit:hover,
 input[type="submit"]:hover {
     background-color: #b8e619;
 }
+
 .form-allowed-tags {
     font-size: 0.8em;
     color: #888;
 }
+
 .comment-notes {
     font-size: 0.85em;
     color: #888;
     margin-bottom: 15px;
 }
+
 .logged-in-as a {
     color: var(--green);
     text-decoration: none;
 }
+
 .logged-in-as a:hover {
     text-decoration: underline;
 }
@@ -595,17 +672,21 @@ input[type="submit"]:hover {
     font-family: 'Raleway', sans-serif;
     font-size: 0.9em;
 }
+
 .post-tags a {
     color: var(--green);
     text-decoration: none;
     margin: 0 5px;
 }
+
 .post-tags a:first-child {
     margin-left: 0;
 }
+
 .post-tags a:hover {
     text-decoration: underline;
 }
+
 .no-comments {
     color: #888;
     font-style: italic;
@@ -616,10 +697,12 @@ input[type="submit"]:hover {
     margin: 15px 0;
     text-align: center;
 }
+
 .comment-navigation a {
     color: var(--green);
     text-decoration: none;
 }
+
 .comment-navigation a:hover {
     text-decoration: underline;
 }

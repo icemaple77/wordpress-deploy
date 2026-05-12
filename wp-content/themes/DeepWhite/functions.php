@@ -1,8 +1,25 @@
-<?php function enqueue_bootstrap()
+<?php function deepwhite_theme_setup()
 {
-    wp_enqueue_style('bootstrap', get_template_directory_uri() . '/assets/css/bootstrap.min.css', array(), '5.3.0');
+    add_theme_support('title-tag');
+    add_theme_support('html5', array('search-form', 'comment-form', 'comment-list', 'gallery', 'caption'));
 }
-add_action('wp_enqueue_scripts', 'enqueue_bootstrap');
+add_action('after_setup_theme', 'deepwhite_theme_setup');
+
+function deepwhite_enqueue_styles()
+{
+    wp_enqueue_style('deepwhite-style', get_stylesheet_uri(), array(), wp_get_theme()->get('Version'));
+    wp_enqueue_style('deepwhite-bootstrap', get_template_directory_uri() . '/assets/css/bootstrap.min.css', array(), '5.3.0');
+}
+add_action('wp_enqueue_scripts', 'deepwhite_enqueue_styles');
+
+function deepwhite_enqueue_comment_reply_script()
+{
+    if (is_singular() && comments_open() && get_option('thread_comments')) {
+        wp_enqueue_script('comment-reply');
+    }
+}
+add_action('wp_enqueue_scripts', 'deepwhite_enqueue_comment_reply_script');
+
 // Custom function to display tags in single post
 // Custom function to display tags in index page
 function display_index_post_tags()

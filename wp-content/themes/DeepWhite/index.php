@@ -8,7 +8,6 @@ if (have_posts()) {
     while (have_posts()) {
         the_post();
         get_template_part('parts/content');
-        display_index_post_tags();
     }
 } else {
     ?>

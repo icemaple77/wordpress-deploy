@@ -1,0 +1,760 @@
+/*
+Theme Name: 花开成海
+Screenshot: screenshot.png
+Theme URI: https://chenyun.org
+Author: Michael Chen
+Author URI: https://chenyun.org
+Description: 一个博客模板，为了留下17年前的记忆
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Tags: 2003-2010,这条线蔓延了7年。爱和写字是我最持久的两个动作。终于，我长成了你期望的样子，眼神淡定，笑容和煦。但还是执念于那些旧人旧事，不可自拔。我是如此的迷恋你，以至于看到一个眉眼像你的人就彻底沉溺了下去。这天空依旧清澈，只为你......
+*/
+/* 把我们所有标签的内外边距清零 */
+* {
+    margin: 0;
+    padding: 0;
+
+}
+
+h2 a {
+    color: var(--content);
+    text-decoration: none;
+
+}
+
+:root {
+    --green: #9dd000;
+    --black: #000000;
+    --gradient-end: 90%;
+    --sideSize: 3px;
+    --content: #d2d2d2;
+}
+
+body {
+    background-image: url('./assets/images/BackGround.webp');
+    background-repeat: repeat;
+    background-size: auto;
+    background-color: transparent;
+    margin: 0;
+}
+
+.gradient-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    background-image: linear-gradient(to bottom,
+            rgba(75, 75, 75, 0.8) 0%,
+            rgba(0, 0, 0, 0.1) 10%,
+            rgba(0, 0, 0, 0.1) 50%,
+            rgba(0, 0, 0, 0.8) 70%,
+            rgba(0, 0, 0, 1) 90%);
+}
+
+.container {
+    height: auto;
+    background-color: #000000;
+    position: relative;
+    margin-top: 10%;
+    border-top: var(--sideSize) solid var(--green);
+    border-left: var(--sideSize) solid var(--green);
+    border-right: var(--sideSize) solid var(--green);
+    border-image: linear-gradient(to bottom, var(--green), var(--black) var(--gradient-end)) 1;
+    box-shadow: 0 0 25px rgba(0,0,0,.75);
+
+
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    top: -112px;
+    left: -107px;
+    width: 400px;
+    height: 400px;
+    background-image: url(./assets/images/ink-splash.png);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+
+}
+
+.container::after {
+    content: "";
+    position: absolute;
+    top: 15px;
+    right: 60px;
+    transform: translate(50%, -50%);
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-image: url(./assets/images/bfc.png), radial-gradient(circle, rgba(0, 0, 0, 0.95) 100%, rgba(0, 0, 0, 1) 100%);
+    box-shadow: 0 0 25px rgba(0,0,0,.75);
+    background-size: 100% 100%, cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.banner {
+    margin-top: 7px;
+    top: 0;
+
+    height: 4vi;
+    background-image: linear-gradient(to bottom,
+            rgba(0, 0, 0, 0.8) 0%,
+
+            rgba(96, 94, 94, 0.1) 30%,
+
+            rgb(144, 144, 144) 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 0 10px;
+    color: var(--green);
+
+    font-weight: bold;
+}
+
+.banner .left-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    line-height: 1;
+    letter-spacing: 5px;
+}
+
+.banner .right-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-end;
+    line-height: 1;
+    font-family: 'ZCOOL XiaoWei', cursive;
+}
+
+.banner .right-content .second-line {
+    position: absolute;
+    top: 36px;
+    right: 61px;
+    font-size: 1vi;
+    z-index: 10;
+}
+
+.banner .right-content .name {
+    position: absolute;
+    top: 6px;
+    right: 178px;
+    font-size: 1vi;
+}
+
+.container .banner-text {
+    margin: 0;
+}
+
+.container .banner-text .year {
+    margin-left: 4px;
+    font-size: 1vi;
+    font-family: 'Raleway', sans-serif;
+}
+
+.container .banner-text .name {
+    font-family: 'ZCOOL QingKe HuangYou', cursive;
+    font-size: 3vi;
+}
+
+main {
+    margin-top: 7px;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(./assets/images/articlebg.jpg);
+    background-repeat: repeat;
+    background-size: auto;
+    background-color: transparent;
+    color: var(--content);
+
+    font-family: 'Raleway', sans-serif;
+    height: auto;
+    overflow-y: auto !important;
+    /* 添加滚动条 */
+}
+
+
+
+/* 设置Article */
+article {
+    margin-top: 2%;
+    padding: 20px;
+    z-index: 11;
+    text-decoration: none;
+}
+
+h2 a {
+    text-decoration: none;
+}
+
+.article-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.article-title {
+    text-align: left;
+    color: var(--content);
+    text-decoration: none;
+    font-family: 'ZCOOL QingKe HuangYou', cursive;
+    z-index: 77;
+}
+
+.article-date {
+    text-align: right;
+
+    font-family: 'Raleway', sans-serif;
+}
+
+.post-content {
+    margin-top: 1%;
+    padding: 1%;
+    text-align: left;
+
+    font-family: 'Noto Serif SC', cursive;
+}
+
+.divid {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    overflow: hidden;
+}
+
+.divid::before,
+.divid::after {
+    content: "";
+    flex-grow: 1;
+    border-top: 1px solid var(--content);
+    margin: 0 10px;
+}
+
+/* 分页样式 */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 30px 0;
+    font-family: 'Noto Serif SC', cursive;
+}
+
+.pagination-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 600px;
+    /* 调整宽度以适应按钮和页码的总宽度 */
+
+
+}
+
+.pagination-buttons a {
+    margin: 0 5px;
+    text-decoration: none;
+    /* 去除下划线 */
+    color: var(--content);
+    /* 设置颜色为白色 */
+}
+
+.page-numbers {
+    margin: 0 10px;
+}
+
+.sorts {
+    color: var(--green);
+    height: 29px;
+    margin: 50px 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.sorts a {
+    font-family: 'ZCOOL QingKe HuangYou', cursive;
+    color: var(--green);
+    margin: 50px 10px;
+    display: inline-block;
+    /* 将链接元素设置为内联块级元素 */
+    text-decoration: none;
+    /* 去除下划线 */
+    z-index: 9999;
+}
+
+/* Footer */
+/* Footer */
+footer {
+    clear: both;
+    display: flex;
+    justify-content: center;
+    max-width: 80%;
+    background-color: black;
+    color: var(--content);
+    margin: 0 10%;
+    z-index: 23;
+}
+
+footer .title {
+    margin-top: 20px;
+    text-align: left;
+    font-size: 5vw;
+    font-family: 'ZCOOL XiaoWei', cursive;
+}
+
+footer .name {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    font-size: 3.5vw;
+    font-family: 'ZCOOL XiaoWei', cursive;
+}
+
+footer .content {
+    text-align: left;
+    font-size: 1.7vw;
+    font-family: 'ZCOOL QingKe HuangYou', cursive;
+    line-height: 1;
+    margin: 0;
+}
+
+footer .content2 {
+    padding-top: 1vh;
+    align-items: center;
+    text-align: right;
+    font-size: 1.5vw;
+    font-family: 'ZCOOL QingKe HuangYou', cursive;
+    line-height: 1;
+    margin: 0;
+}
+
+.en {
+    font-size: xx-small;
+    font-family: 'ZCOOL XiaoWei', cursive;
+}
+
+
+/* 媒体查询 */
+@media (max-width: 1024px) {
+
+    .banner .right-content .second-line {
+        /* 在小屏幕上调整banner内容的样式 */
+        display: none;
+    }
+
+    footer .title {
+        margin-top: 20px;
+        text-align: center;
+        font-size: 5vw;
+        font-family: 'ZCOOL XiaoWei', cursive;
+    }
+
+    footer .name {
+        display: none;
+    }
+
+    footer .content2 {
+        display: none;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .banner .right-content {
+        /* 在小屏幕上调整banner内容的样式 */
+        display: none;
+    }
+
+}
+
+/* === Login / 后台入口 === */
+.login-link {
+    position: absolute;
+    bottom: 8px;
+    right: 10px;
+    z-index: 100;
+}
+.login-link a {
+    color: var(--green);
+    text-decoration: none;
+    font-size: 0.9vi;
+    font-family: 'Raleway', sans-serif;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+.login-link a:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+/* === 文章导航 === */
+.post-navigation {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    margin: 10px 20px;
+    font-family: 'Noto Serif SC', cursive;
+    border-top: 1px solid rgba(210, 210, 210, 0.3);
+    border-bottom: 1px solid rgba(210, 210, 210, 0.3);
+}
+.post-navigation a {
+    color: var(--content);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+.post-navigation a:hover {
+    color: var(--green);
+}
+
+/* === 评论区 === */
+.comments-area {
+    padding: 20px;
+    margin: 20px;
+    color: var(--content);
+    font-family: 'Noto Serif SC', cursive;
+}
+.comments-title {
+    color: var(--green);
+    font-family: 'ZCOOL QingKe HuangYou', cursive;
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(210, 210, 210, 0.3);
+    padding-bottom: 10px;
+}
+.comment-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.comment-list li.comment {
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-left: 2px solid var(--green);
+    border-radius: 0 4px 4px 0;
+}
+.comment-list .children {
+    list-style: none;
+    margin-left: 40px;
+    padding-left: 0;
+}
+.comment-avatar {
+    float: left;
+    margin-right: 15px;
+}
+.comment-avatar img {
+    border-radius: 50%;
+    border: 1px solid var(--green);
+}
+.comment-body {
+    overflow: hidden;
+}
+.comment-author {
+    font-weight: bold;
+    color: var(--green);
+    font-family: 'ZCOOL QingKe HuangYou', cursive;
+    font-size: 1.1em;
+}
+.comment-author a {
+    color: var(--green);
+    text-decoration: none;
+}
+.comment-author a:hover {
+    text-decoration: underline;
+}
+.comment-text {
+    margin: 8px 0;
+    line-height: 1.6;
+}
+.comment-text p {
+    margin: 5px 0;
+}
+.comment-meta {
+    font-size: 0.85em;
+    color: #888;
+}
+.comment-meta time {
+    margin-right: 15px;
+}
+.comment-meta a {
+    color: var(--green);
+    text-decoration: none;
+}
+.comment-meta a:hover {
+    text-decoration: underline;
+}
+.comment-awaiting-moderation {
+    color: #ffa500;
+    font-style: italic;
+}
+
+/* === 评论表单 === */
+.comment-form-wrapper {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+}
+#respond h3 {
+    color: var(--green);
+    font-family: 'ZCOOL QingKe HuangYou', cursive;
+    font-size: 1.3em;
+    margin-bottom: 15px;
+}
+#cancel-comment-reply-link {
+    color: var(--green);
+    font-size: 0.8em;
+    margin-left: 10px;
+}
+.comment-form label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.9em;
+}
+.comment-form input[type="text"],
+.comment-form input[type="email"],
+.comment-form input[type="url"],
+.comment-form textarea {
+    width: 100%;
+    max-width: 500px;
+    padding: 8px 12px;
+    border: 1px solid #444;
+    border-radius: 4px;
+    background-color: #111;
+    color: var(--content);
+    font-family: 'Noto Serif SC', cursive;
+    font-size: 0.95em;
+    transition: border-color 0.3s;
+}
+.comment-form input[type="text"]:focus,
+.comment-form input[type="email"]:focus,
+.comment-form input[type="url"]:focus,
+.comment-form textarea:focus {
+    border-color: var(--green);
+    outline: none;
+}
+.comment-form textarea {
+    max-width: 100%;
+}
+.comment-submit,
+input[type="submit"] {
+    background-color: var(--green);
+    color: #000;
+    border: none;
+    padding: 8px 24px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Noto Serif SC', cursive;
+    font-weight: bold;
+    font-size: 1em;
+    transition: background-color 0.3s;
+}
+.comment-submit:hover,
+input[type="submit"]:hover {
+    background-color: #b8e619;
+}
+.form-allowed-tags {
+    font-size: 0.8em;
+    color: #888;
+}
+.comment-notes {
+    font-size: 0.85em;
+    color: #888;
+    margin-bottom: 15px;
+}
+.logged-in-as a {
+    color: var(--green);
+    text-decoration: none;
+}
+.logged-in-as a:hover {
+    text-decoration: underline;
+}
+
+/* === 页面模板标签 === */
+.post-tags {
+    margin-top: 15px;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.9em;
+}
+.post-tags a {
+    color: var(--green);
+    text-decoration: none;
+    margin: 0 5px;
+}
+.post-tags a:first-child {
+    margin-left: 0;
+}
+.post-tags a:hover {
+    text-decoration: underline;
+}
+.no-comments {
+    color: #888;
+    font-style: italic;
+}
+
+/* === 分页导航（文章导航）=== */
+.comment-navigation {
+    margin: 15px 0;
+    text-align: center;
+}
+.comment-navigation a {
+    color: var(--green);
+    text-decoration: none;
+}
+.comment-navigation a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+DeepWhite Ultimate Optimization
+========================================= */
+
+:root{
+    --green:#9dd000;
+    --content:#d2d2d2;
+    --soft:#b8b8b8;
+    --black:#000000;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    text-rendering:optimizeLegibility;
+    -webkit-font-smoothing:antialiased;
+}
+
+/* Tags */
+
+.post-tags{
+    text-align:right;
+    margin-top:18px;
+    opacity:.72;
+}
+
+.post-tags a{
+    font-size:12px;
+    color:var(--green);
+    margin-left:6px;
+    text-decoration:none;
+}
+
+.post-tags a:hover{
+    color:#ffffff;
+}
+
+/* Comments */
+
+.comments-area{
+    margin-top:40px;
+}
+
+.comment-list{
+    list-style:none;
+    padding:0;
+}
+
+.comment-body{
+    background:rgba(10,10,10,.55);
+    border-left:2px solid var(--green);
+    padding:14px;
+    margin-bottom:18px;
+}
+
+.comment-author{
+    margin-bottom:10px;
+}
+
+.comment-author a{
+    color:var(--green);
+    text-decoration:none;
+}
+
+.comment-meta{
+    opacity:.7;
+    font-size:12px;
+    margin-bottom:12px;
+}
+
+.comment-text{
+    line-height:1.9;
+    color:var(--content);
+}
+
+/* Form */
+
+.comment-form textarea,
+.comment-form input{
+    width:100%;
+    background:#101010;
+    border:1px solid #2d2d2d;
+    color:#dcdcdc;
+    padding:10px;
+    margin-top:10px;
+}
+
+.comment-form input[type=submit]{
+    width:auto;
+    border:1px solid var(--green);
+    cursor:pointer;
+    transition:.3s;
+}
+
+.comment-form input[type=submit]:hover{
+    background:rgba(157,208,0,.1);
+}
+
+/* Navigation */
+
+.post-navigation{
+    display:flex;
+    justify-content:space-between;
+    margin:40px 0;
+}
+
+.post-navigation a{
+    color:var(--green);
+    text-decoration:none;
+}
+
+/* Images */
+
+.post-thumbnail img{
+    width:100%;
+    height:auto;
+    margin-bottom:20px;
+    border-radius:2px;
+}
+
+/* Mobile */
+
+@media (max-width:768px){
+
+    .container{
+        width:95%;
+    }
+
+    .article-title{
+        font-size:28px;
+    }
+
+    .post-content{
+        font-size:15px;
+        line-height:1.9;
+    }
+
+    .banner{
+        flex-direction:column;
+    }
+
+}
